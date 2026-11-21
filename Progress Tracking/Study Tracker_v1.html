@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Tracker</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--text:#1f1d1a;--mute:#6b665e;--line:#e4dfd6;--accent:#2f7d5b;--ok:#2f7d5b;--warn:#b7791f;--bad:#c0392b;--track:#ece7dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#161513;--card:#1f1e1b;--text:#ece8e1;--mute:#a09a8f;--line:#33312c;--accent:#4fb88a;--ok:#4fb88a;--warn:#e0a93c;--bad:#e8695b;--track:#2c2a26}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#161513;--card:#1f1e1b;--text:#ece8e1;--mute:#a09a8f;--line:#33312c;--accent:#4fb88a;--ok:#4fb88a;--warn:#e0a93c;--bad:#e8695b;--track:#2c2a26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 2px;font-size:1.15rem}
+.dates{color:var(--mute);font-size:.85rem;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--bg);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:1.25rem}
+.stat span{color:var(--mute);font-size:.75rem}
+.bar{position:relative;height:14px;background:var(--track);border-radius:8px;margin:8px 0 6px}
+.fill{height:100%;background:var(--accent);border-radius:8px;transition:width .3s}
+.mark{position:absolute;top:-4px;width:2px;height:22px;background:var(--text);opacity:.7}
+.legend{color:var(--mute);font-size:.78rem;display:flex;justify-content:space-between}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:600;color:#fff;margin-bottom:12px}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.need{margin:12px 0;font-size:.92rem}
+.rows{border-top:1px solid var(--line);margin-top:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.row label{flex:1;display:flex;gap:8px;align-items:center}
+.row small{color:var(--mute)}
+input[type=number]{width:64px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:6px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.ms{color:var(--mute);font-size:.82rem;margin-top:10px}
+.wrap{overflow-x:auto}
+</style>
+</head>
+<body>
+<main>
+<h1>Study Tracker</h1>
+<p class="sub" id="today"></p>
+
+<section class="card" id="structy"></section>
+<section class="card" id="react"></section>
+
+<button id="reset">Reset all progress</button>
+</main>
+<script>
+const START=new Date("2026-10-18T00:00:00");
+const DAY=86400000;
+const S={name:"Structy",total:250,unit:"items",finish:"2026-12-29",expires:"Jan 5, 2027",
+ mods:[["0 Introduction",8,8],["1 Big O Notation",7,2],["2 Hashing",14,3],["3 Beginner Recursion",9,0],["4 Linked List I",19,0],["5 Binary Tree I",22,0],["6 Graph I",19,0],["7 Sliding Window",18,4],["8 Two Pointer",6,0],["9 Binary Search",14,0],["10 Dynamic Programming",23,0],["11 Stack",7,1],["12 Array and String",11,0],["13 Linked List II",7,0],["14 Binary Tree II",12,0],["15 Heap",7,0],["16 Exhaustive Recursion",12,0],["17 Graph II",16,0],["18 Mixed Recall",19,1]]};
+const R={name:"React Formula",total:2611,unit:"min",finish:"2026-12-28",expires:"Jan 4, 2027",
+ mods:[["0 Course Introduction",19],["1 Components and Props",100],["2 Tailwind CSS",198],["3 Intro to State",158],["4 More State",167],["5 Repeated Item Rendering",237],["6 Inputs and Forms",219],["7 Fetching Data",236],["8 CRUD",168],["9 React Router",67],["10 Other React Hooks",105],["11 Miscellaneous Features",25],["12 Responsive Design",162],["13 Capstone Part I",364],["14 Capstone Part II",386]]};
+const KEY="study-tracker-v1";
+let st={s:S.mods.map(m=>m[2]),r:R.mods.map(()=>false)};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&v.s&&v.r&&v.s.length===S.mods.length&&v.r.length===R.mods.length)st=v}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const days=(a,b)=>Math.round((b-a)/DAY);
+function calc(c,done){
+  const now=new Date();now.setHours(0,0,0,0);
+  const fin=new Date(c.finish+"T00:00:00");
+  const plan=days(START,fin), el=Math.max(0,Math.min(plan,days(START,now))), left=Math.max(1,days(now,fin));
+  const target=c.total*el/plan, diff=done-target, tol=c.unit==="min"?30:1;
+  const status=diff>tol?["Ahead","ok"]:diff>=-tol?["On track","ok"]:["Behind","bad"];
+  return{plan,el,left,target,diff,status,perDay:(c.total-done)/left,rate:c.total/plan}
+}
+function fmt(c,n){return c.unit==="min"?(n>=60?Math.floor(n/60)+" h "+Math.round(n%60)+" min":Math.round(n)+" min"):(Math.round(n*10)/10)}
+function card(el,c,done,rows,ms){
+  const k=calc(c,done),pct=Math.min(100,done/c.total*100),tp=Math.min(100,k.target/c.total*100);
+  const d=Math.abs(k.diff);
+  const diffTxt=k.diff>=0?fmt(c,d)+" ahead of plan":fmt(c,d)+" behind plan";
+  el.innerHTML=`<h2>${c.name}</h2>
+  <div class="dates">Target finish ${new Date(c.finish+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})} · subscription ends ${c.expires}</div>
+  <span class="badge ${k.status[1]}">${k.status[0]} · ${diffTxt}</span>
+  <div class="stats">
+   <div class="stat"><b>${c.unit==="min"?fmt(c,done):done+" / "+c.total}</b><span>done${c.unit==="min"?" of "+fmt(c,c.total):""}</span></div>
+   <div class="stat"><b>${fmt(c,k.target)}</b><span>target by today</span></div>
+   <div class="stat"><b>${fmt(c,k.perDay)}</b><span>needed per day from now</span></div>
+  </div>
+  <div class="bar"><div class="fill" style="width:${pct}%"></div><div class="mark" style="left:${tp}%"></div></div>
+  <div class="legend"><span>${Math.round(pct)}% done</span><span>| = where you should be today</span></div>
+  <div class="need">Plan pace: <b>${fmt(c,k.rate)}</b> ${c.unit==="min"?"per day":"items per day"} (day ${k.el} of ${k.plan}).</div>
+  ${ms||""}
+  <div class="rows wrap">${rows}</div>`;
+}
+function render(){
+  const sd=st.s.reduce((a,b)=>a+b,0);
+  let cum=0;const marks=[6,10,14,18].map(i=>{const t=S.mods.slice(0,i+1).reduce((a,m)=>a+m[1],0);return"M"+i+": "+t}).join(" · ");
+  const sRows=S.mods.map((m,i)=>`<div class="row"><label>${m[0]} <small>(${m[1]})</small></label><input type="number" min="0" max="${m[1]}" value="${st.s[i]}" data-i="${i}" data-t="s"></div>`).join("");
+  card(document.getElementById("structy"),S,sd,sRows,`<div class="ms">Cumulative items at module ends: ${marks}</div>`);
+  const rd=R.mods.reduce((a,m,i)=>a+(st.r[i]?m[1]:0),0);
+  const rRows=R.mods.map((m,i)=>`<div class="row"><label><input type="checkbox" ${st.r[i]?"checked":""} data-i="${i}" data-t="r"> ${m[0]} <small>(${m[1]} min)</small></label></div>`).join("");
+  card(document.getElementById("react"),R,rd,rRows,"");
+}
+document.addEventListener("change",e=>{
+  const t=e.target,i=+t.dataset.i;if(t.dataset.t==="s"){st.s[i]=Math.max(0,Math.min(S.mods[i][1],parseInt(t.value)||0))}else if(t.dataset.t==="r"){st.r[i]=t.checked}else return;
+  save();render()
+});
+document.getElementById("reset").onclick=()=>{if(confirm("Reset all progress?")){st={s:S.mods.map(()=>0),r:R.mods.map(()=>false)};save();render()}};
+document.getElementById("today").textContent="Today: "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · plan started Oct 18, 2026";
+render();
+</script>
+</body>
+</html>

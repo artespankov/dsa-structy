@@ -7,13 +7,13 @@ class Node:
 def remove_node(head, target_val):
     """
     remove node
-    Write a function, remove_node, that takes in the head of a linked list and a target value as arguments. The function should delete the node containing the target value from the linked list and return the head of the resulting linked list. If the target appears multiple times in the linked list, only remove the first instance of the target in the list.
+    Write a function, remove_node, that takes in the head of a linked list and a target value as arguments.
+    The function should delete the node containing the target value from the linked list and return
+    the head of the resulting linked list.
+    If the target appears multiple times in the linked list, only remove the first instance of the target in the list.
     Do this in-place
     O(n), O(1)
     """
-    # alternative, w/o dummy head
-    # if head.val == target_val:
-    #     return head.next
     prev = dummy = Node(-1)
     dummy.next = head
     curr = head
@@ -24,6 +24,25 @@ def remove_node(head, target_val):
         prev = curr
         curr = curr.next
     return dummy.next
+
+    # alternative, w/o dummy head
+    if head.val == target_val:
+        return head.next
+    prev = None
+    curr = head
+    while curr:
+        if curr.val == target_val:
+            prev.next = curr.next
+            break
+        prev = curr
+        curr = curr.next
+    return head
+
+def remove_node_rec(head, target_val):
+    if not head: return
+    if head.val == target_val: return head.next
+    head.next = remove_node(head.next, target_val)
+    return head
 
 
 if __name__ == "__main__":

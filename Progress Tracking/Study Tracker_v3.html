@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Study Tracker</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--text:#1f1d1a;--mute:#6b665e;--line:#e4dfd6;--accent:#2f7d5b;--ok:#2f7d5b;--warn:#b7791f;--bad:#c0392b;--track:#ece7dd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#161513;--card:#1f1e1b;--text:#ece8e1;--mute:#a09a8f;--line:#33312c;--accent:#4fb88a;--ok:#4fb88a;--warn:#e0a93c;--bad:#e8695b;--track:#2c2a26}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#161513;--card:#1f1e1b;--text:#ece8e1;--mute:#a09a8f;--line:#33312c;--accent:#4fb88a;--ok:#4fb88a;--warn:#e0a93c;--bad:#e8695b;--track:#2c2a26}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.card h2{margin:0 0 2px;font-size:1.15rem}
+.dates{color:var(--mute);font-size:.85rem;margin-bottom:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.stat{background:var(--bg);border-radius:10px;padding:10px}
+.stat b{display:block;font-size:1.25rem}
+.stat span{color:var(--mute);font-size:.75rem}
+.bar{position:relative;height:14px;background:var(--track);border-radius:8px;margin:8px 0 6px}
+.fill{height:100%;background:var(--accent);border-radius:8px;transition:width .3s}
+.mark{position:absolute;top:-4px;width:2px;height:22px;background:var(--text);opacity:.7}
+.legend{color:var(--mute);font-size:.78rem;display:flex;justify-content:space-between}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:600;color:#fff;margin-bottom:12px}
+.ok{background:var(--ok)}.warn{background:var(--warn)}.bad{background:var(--bad)}
+.need{margin:12px 0;font-size:.92rem}
+.rows{border-top:1px solid var(--line);margin-top:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+.row label{flex:1;display:flex;gap:8px;align-items:center}
+.row small{color:var(--mute)}
+input[type=number]{width:64px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent)}
+button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;padding:6px 12px;font:inherit;font-size:.8rem;cursor:pointer}
+.ms{color:var(--mute);font-size:.82rem;margin-top:10px}
+.wrap{overflow-x:auto}
+.drow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
+input[type=date]{padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.err{color:var(--bad);font-size:.85rem;margin:8px 0;min-height:1em}
+.btns{display:flex;gap:8px;margin-top:10px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.msg{color:var(--mute);font-size:.85rem;margin-top:8px;min-height:1em}
+</style>
+</head>
+<body>
+<main>
+<h1>Study Tracker</h1>
+<p class="sub" id="today"></p>
+
+<section class="card" id="dates"></section>
+<section class="card" id="structy"></section>
+<section class="card" id="react"></section>
+<section class="card" id="backup"></section>
+
+<button id="reset">Reset all progress</button>
+</main>
+<script>
+const DEF={start:"2026-10-18",s:{finish:"2026-12-29",expires:"2027-01-05"},r:{finish:"2026-12-28",expires:"2027-01-04"}};
+let DT=JSON.parse(JSON.stringify(DEF));
+let START=new Date(DT.start+"T00:00:00");
+const DAY=86400000;
+const S={name:"Structy",total:250,unit:"items",finish:"",expires:"",
+ mods:[["0 Introduction",8,8],["1 Big O Notation",7,2],["2 Hashing",14,3],["3 Beginner Recursion",9,0],["4 Linked List I",19,0],["5 Binary Tree I",22,0],["6 Graph I",19,0],["7 Sliding Window",18,4],["8 Two Pointer",6,0],["9 Binary Search",14,0],["10 Dynamic Programming",23,0],["11 Stack",7,1],["12 Array and String",11,0],["13 Linked List II",7,0],["14 Binary Tree II",12,0],["15 Heap",7,0],["16 Exhaustive Recursion",12,0],["17 Graph II",16,0],["18 Mixed Recall",19,1]]};
+const R={name:"React Formula",total:2611,unit:"min",finish:"",expires:"",
+ mods:[["0 Course Introduction",19],["1 Components and Props",100],["2 Tailwind CSS",198],["3 Intro to State",158],["4 More State",167],["5 Repeated Item Rendering",237],["6 Inputs and Forms",219],["7 Fetching Data",236],["8 CRUD",168],["9 React Router",67],["10 Other React Hooks",105],["11 Miscellaneous Features",25],["12 Responsive Design",162],["13 Capstone Part I",364],["14 Capstone Part II",386]]};
+const KEY="study-tracker-v1";
+let st={s:S.mods.map(m=>m[2]),r:R.mods.map(()=>false)};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&v.s&&v.r&&v.s.length===S.mods.length&&v.r.length===R.mods.length)st=v}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+const DKEY="study-tracker-dates-v1";
+const fd=iso=>new Date(iso+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+function errs(d){
+  const e=[],ok=v=>/^\d{4}-\d{2}-\d{2}$/.test(v||"")&&!isNaN(new Date(v+"T00:00:00"));
+  if(!ok(d.start))e.push("Start date is required.");
+  [["Structy",d.s],["React Formula",d.r]].forEach(([n,c])=>{
+    if(!ok(c.finish)||!ok(c.expires)){e.push(n+": both dates are required.");return}
+    if(ok(d.start)&&c.finish<=d.start)e.push(n+": target end must be after the start date.");
+    if(c.expires<=c.finish)e.push(n+": deadline must be after the target end.")
+  });
+  return e}
+try{const v=JSON.parse(localStorage.getItem(DKEY)||"null");if(v&&v.start&&v.s&&v.r&&!errs(v).length)DT=v}catch(e){}
+function applyD(){START=new Date(DT.start+"T00:00:00");S.finish=DT.s.finish;S.expires=DT.s.expires;R.finish=DT.r.finish;R.expires=DT.r.expires}
+function saveD(){try{localStorage.setItem(DKEY,JSON.stringify(DT))}catch(e){}}
+function setPath(o,p,v){const k=p.split(".");if(k.length===1)o[k[0]]=v;else o[k[0]][k[1]]=v}
+let editing=false,draft=null;
+function renderDates(){
+  const el=document.getElementById("dates");
+  if(!editing){
+    el.innerHTML=`<h2>Dates</h2><div class="dates">Start ${fd(DT.start)}<br>Structy: target ${fd(DT.s.finish)}, deadline ${fd(DT.s.expires)}<br>React Formula: target ${fd(DT.r.finish)}, deadline ${fd(DT.r.expires)}</div><button id="editD">Edit dates</button>`;
+    document.getElementById("editD").onclick=()=>{draft=JSON.parse(JSON.stringify(DT));editing=true;renderDates()};
+    return}
+  const f=(l,p,v)=>`<label class="drow">${l}<input type="date" value="${v}" data-d="${p}"></label>`;
+  el.innerHTML=`<h2>Edit dates</h2>${f("Start","start",draft.start)}${f("Structy target end","s.finish",draft.s.finish)}${f("Structy deadline","s.expires",draft.s.expires)}${f("React Formula target end","r.finish",draft.r.finish)}${f("React Formula deadline","r.expires",draft.r.expires)}<div class="err" id="derr"></div><div class="btns"><button id="saveD">Save</button><button id="cancelD">Cancel</button></div>`;
+  const check=()=>{const e=errs(draft);document.getElementById("derr").innerHTML=e.join("<br>");document.getElementById("saveD").disabled=e.length>0};
+  el.querySelectorAll("input[data-d]").forEach(i=>i.oninput=()=>{setPath(draft,i.dataset.d,i.value);check()});
+  document.getElementById("cancelD").onclick=()=>{editing=false;draft=null;renderDates()};
+  document.getElementById("saveD").onclick=()=>{
+    if(errs(draft).length)return;
+    if(!confirm("Save these dates? Targets and daily pace will be recalculated."))return;
+    DT=draft;saveD();applyD();editing=false;draft=null;setToday();renderDates();render()
+  };
+  check()
+}
+const days=(a,b)=>Math.round((b-a)/DAY);
+function calc(c,done){
+  const now=new Date();now.setHours(0,0,0,0);
+  const fin=new Date(c.finish+"T00:00:00");
+  const plan=days(START,fin), el=Math.max(0,Math.min(plan,days(START,now))), left=Math.max(1,days(now,fin));
+  const target=c.total*el/plan, diff=done-target, tol=c.unit==="min"?30:1;
+  const status=diff>tol?["Ahead","ok"]:diff>=-tol?["On track","ok"]:["Behind","bad"];
+  return{plan,el,left,target,diff,status,perDay:(c.total-done)/left,rate:c.total/plan}
+}
+function fmt(c,n){return c.unit==="min"?(n>=60?Math.floor(n/60)+" h "+Math.round(n%60)+" min":Math.round(n)+" min"):(Math.round(n*10)/10)}
+function card(el,c,done,rows,ms){
+  const k=calc(c,done),pct=Math.min(100,done/c.total*100),tp=Math.min(100,k.target/c.total*100);
+  const d=Math.abs(k.diff);
+  const diffTxt=k.diff>=0?fmt(c,d)+" ahead of plan":fmt(c,d)+" behind plan";
+  el.innerHTML=`<h2>${c.name}</h2>
+  <div class="dates">Target finish ${fd(c.finish)} · deadline ${fd(c.expires)}</div>
+  <span class="badge ${k.status[1]}">${k.status[0]} · ${diffTxt}</span>
+  <div class="stats">
+   <div class="stat"><b>${c.unit==="min"?fmt(c,done):done+" / "+c.total}</b><span>done${c.unit==="min"?" of "+fmt(c,c.total):""}</span></div>
+   <div class="stat"><b>${fmt(c,k.target)}</b><span>target by today</span></div>
+   <div class="stat"><b>${fmt(c,k.perDay)}</b><span>needed per day from now</span></div>
+  </div>
+  <div class="bar"><div class="fill" style="width:${pct}%"></div><div class="mark" style="left:${tp}%"></div></div>
+  <div class="legend"><span>${Math.round(pct)}% done</span><span>| = where you should be today</span></div>
+  <div class="need">Plan pace: <b>${fmt(c,k.rate)}</b> ${c.unit==="min"?"per day":"items per day"} (day ${k.el} of ${k.plan}).</div>
+  ${ms||""}
+  <div class="rows wrap">${rows}</div>`;
+}
+function render(){
+  const sd=st.s.reduce((a,b)=>a+b,0);
+  let cum=0;const marks=[6,10,14,18].map(i=>{const t=S.mods.slice(0,i+1).reduce((a,m)=>a+m[1],0);return"M"+i+": "+t}).join(" · ");
+  const sRows=S.mods.map((m,i)=>`<div class="row"><label>${m[0]} <small>(${m[1]})</small></label><input type="number" min="0" max="${m[1]}" value="${st.s[i]}" data-i="${i}" data-t="s"></div>`).join("");
+  card(document.getElementById("structy"),S,sd,sRows,`<div class="ms">Cumulative items at module ends: ${marks}</div>`);
+  const rd=R.mods.reduce((a,m,i)=>a+(st.r[i]?m[1]:0),0);
+  const rRows=R.mods.map((m,i)=>`<div class="row"><label><input type="checkbox" ${st.r[i]?"checked":""} data-i="${i}" data-t="r"> ${m[0]} <small>(${m[1]} min)</small></label></div>`).join("");
+  card(document.getElementById("react"),R,rd,rRows,"");
+}
+document.addEventListener("change",e=>{
+  const t=e.target,i=+t.dataset.i;if(t.dataset.t==="s"){st.s[i]=Math.max(0,Math.min(S.mods[i][1],parseInt(t.value)||0))}else if(t.dataset.t==="r"){st.r[i]=t.checked}else return;
+  save();render()
+});
+document.getElementById("reset").onclick=()=>{if(confirm("Reset all progress?")){st={s:S.mods.map(()=>0),r:R.mods.map(()=>false)};save();render()}};
+function setToday(){document.getElementById("today").textContent="Today: "+new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · plan started "+fd(DT.start)}
+let DL=null;
+function msg(t,bad){const m=document.getElementById("bmsg");if(m){m.textContent=t;m.style.color=bad?"var(--bad)":""}}
+function renderBackup(){
+  const el=document.getElementById("backup");
+  el.innerHTML=`<h2>Backup</h2><div class="dates">Export your progress and dates to a JSON file, or restore from one. Each export asks you to confirm the save.</div><div class="btns">${DL?`<button id="expB">Export</button>`:""}<button id="impB">Import</button></div><input type="file" id="impF" accept=".json,application/json" hidden><div class="msg" id="bmsg"></div>`;
+  const ex=document.getElementById("expB");
+  if(ex)ex.onclick=async()=>{
+    const d=new Date().toISOString().slice(0,10);
+    try{await DL.save({filename:"study-tracker-"+d+".json",data:JSON.stringify({version:1,exportedAt:new Date().toISOString(),progress:st,dates:DT},null,2)});msg("Exported.")}
+    catch(e){const c=e&&e.code;msg(c==="declined"?"Export cancelled.":"Export failed ("+(c||"error")+").",c!=="declined")}
+  };
+  document.getElementById("impB").onclick=()=>document.getElementById("impF").click();
+  document.getElementById("impF").onchange=e=>{
+    const f=e.target.files[0];e.target.value="";if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{
+      try{
+        const o=JSON.parse(r.result),p=o.progress;
+        if(!p||!Array.isArray(p.s)||p.s.length!==S.mods.length||!p.s.every((v,i)=>Number.isInteger(v)&&v>=0&&v<=S.mods[i][1])||!Array.isArray(p.r)||p.r.length!==R.mods.length||!p.r.every(v=>typeof v==="boolean"))throw new Error("progress");
+        if(o.dates&&(!o.dates.s||!o.dates.r||errs(o.dates).length))throw new Error("dates");
+        if(!confirm("Replace your current progress"+(o.dates?" and dates":"")+" with this file?"))return;
+        st={s:p.s,r:p.r};save();
+        if(o.dates){editing=false;draft=null;DT=o.dates;saveD();applyD();setToday();renderDates()}
+        render();msg("Imported.")
+      }catch(err){msg("Import failed: this isn’t a valid tracker file.",true)}
+    };
+    r.onerror=()=>msg("Could not read the file.",true);
+    r.readAsText(f)
+  };
+}
+applyD();setToday();renderDates();renderBackup();render();
+(async()=>{try{if(typeof claude!=="undefined"&&claude.use)DL=await claude.use("downloads")}catch(e){}if(DL)renderBackup()})();
+</script>
+</body>
+</html>

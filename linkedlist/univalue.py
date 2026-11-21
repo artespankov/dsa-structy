@@ -19,9 +19,22 @@ def is_univalue_list(head):
         curr = curr.next
     return True
 
+def is_univalue_list_rec(head, prev):
+    """
+    The function should return a boolean indicating whether the linked list contains exactly one unique value.
+    You may assume that the input list is non-empty.
+    n = number of nodes
+    Time: O(n)
+    Space: O(n)
+    """
+    if not head:
+        return True
+    if prev and head.val != prev:
+        return False
+    return is_univalue_list(head.next, head.val)
 
 
-def is_univalue_list_rec(head):
+def is_univalue_list_rec2(head):
     """
     The function should return a boolean indicating whether or not the linked list contains exactly one unique value.
     You may assume that the input list is non-empty.
@@ -29,16 +42,7 @@ def is_univalue_list_rec(head):
     Time: O(n)
     Space: O(n)
     """
-    # if not head:
-    #     return True
-    #
-    # if prev_val and head.val != prev_val:
-    #     return False
-    #
-    # return is_univalue_list(head.next, head.val)
-
-    if not head or not head.next:
-        return True
+    if not head or not head.next: return True
     return head.val == head.next.val and is_univalue_list(head.next)
 
 

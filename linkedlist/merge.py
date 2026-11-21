@@ -17,33 +17,26 @@ def merge_lists(head_1, head_2):
     Space: O(1)
 
     """
-    curr = None
-    if head_1.val < head_2.val:
-        curr = head_1
-        head_1 = head_1.next
-    elif head_2.val < head_1.val:
-        curr = head_2
-        head_2 = head_2.next
-
-    dummy_node = Node(0)
-    dummy_node.next = curr
-
-    while head_1 and head_2:
-        if head_1.val < head_2.val:
-            curr.next = head_1
-            curr = curr.next
-            head_1 = head_1.next
+    a, b = head_1, head_2
+    curr = Node(-1)
+    while a and b:
+        if a.val <= b.val:
+            curr.next = a
+            a = a.next
         else:
-            curr.next = head_2
-            curr = curr.next
-            head_2 = head_2.next
+            curr.next = b
+            b = b.next
+        curr = curr.next
+    if a:
+        curr.next = a
+    else:
+        curr.next = b
+    return head_1 if head_1.val <= head_2.val else head_2
 
-    if head_1:
-        curr.next = head_1
-    if head_2:
-        curr.next = head_2
 
-    return dummy_node.next
+
+def merge_lists_rec(head_1, head_2):
+
 
 
 if __name__ == "__main__":

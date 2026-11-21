@@ -70,6 +70,16 @@ def zipper_lists_rec(head_1, head_2):
     return head_1
 
 
+def zipper_lists_rec2(head_1, head_2):
+    if not head_1 or not head_2:
+        return head_1 or head_2
+    nxt = head_1.next
+    head_1.next = head_2
+    head_2.next = zipper_lists(nxt, head_2.next)
+    return head_1
+
+
+
 if __name__ == "__main__":
     a = Node("a")
     b = Node("b")

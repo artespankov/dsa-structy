@@ -1,8 +1,9 @@
 def subarray_target_sum_size_k(nums, target, k):
     """
-    Write a function that takes in a list of numbers, a target sum, and a size k as arguments. The function should return the number of subarrays of size k that sum to the target.
+    Write a function that takes in a list of numbers, a target sum, and a size k as arguments.
+    The function should return the number of subarrays of size k that sum to the target.
     You can assume that k is less than or equal to the length of the input list.
-    Time: O(n)
+    Time: O(n) or n-k
     Space: O(1)
     """
     # count = summ = L = 0
@@ -35,9 +36,9 @@ if __name__ == "__main__":
     #   [5,0,2]
 
     subarray_target_sum_size_k([2, 3, 2], 7, 3)  # -> 1
-
-    subarray_target_sum_size_k([1, 2, 2, 2, 2, 4, 6, 5, 1, 2, 0, 10, -2, 7], 8, 4)  # -> 2
-
+    subarray_target_sum_size_k(
+        [1, 2, 2, 2, 2, 4, 6, 5, 1, 2, 0, 10, -2, 7], 8, 4
+    )  # -> 2
     nums = [0] * 50000
     # [0,0,0,...]
     subarray_target_sum_size_k(nums, 1, 5000)  # -> 0

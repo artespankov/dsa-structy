@@ -1,3 +1,6 @@
+from collections import Counter
+
+
 def has_substring_anagram(s, anagram):
     """
     Write a function that takes in a string and an anagram.
@@ -12,7 +15,7 @@ def has_substring_anagram(s, anagram):
     Space: O(k)
     """
     anagram_set = set(anagram)
-    win_set = set(s[:len(anagram)])
+    win_set = set(s[: len(anagram)])
     if anagram_set == win_set:
         return True
     for i in range(len(s) - len(anagram)):
@@ -22,11 +25,28 @@ def has_substring_anagram(s, anagram):
             return True
     return False
 
+    # ac = Counter(anagram)
+    # count = 0
+    # sc = {}
+    # L = 0
+    # for R in range(len(s)):
+    #     sc[s[R]] = sc.get(s[R], 0) + 1
+    #     if R - L + 1 >= len(anagram):
+    #         if ac == sc:
+    #             count += 1
+    #         sc[s[L]] -= 1
+    #         if sc[s[L]] == 0:
+    #             del sc[s[L]]
+    #         L += 1
+    # return count
+
+
 if __name__ == "__main__":
     has_substring_anagram("greyhounds", "hoy")  # -> True
     # the substring "yho" is an anagram of "hoy"
-    has_substring_anagram("gruyheonds", "hoy") # -> False
-    has_substring_anagram("breakdowns", "snow") # -> True
-    has_substring_anagram("dermatoglyphics", "red") # -> True
-    has_substring_anagram("southernly", "thorny") # -> false
-    has_substring_anagram("southernly", "nerlysouth") # -> true
+    has_substring_anagram("gruyheonds", "hoy")  # -> False
+
+    has_substring_anagram("breakdowns", "snow")  # -> True
+    has_substring_anagram("dermatoglyphics", "red")  # -> True
+    has_substring_anagram("southernly", "thorny")  # -> false
+    has_substring_anagram("southernly", "nerlysouth")  # -> true

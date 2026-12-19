@@ -6,7 +6,7 @@ def max_subarray_product_size_k(nums, k):
     You can assume that k is less than or equal to the length of the input list.
 
     You can assume that numbers of the list are non-zero.
-    Time: O(n)
+    Time: O(n) or n-k
     Space: O(1)
     """
     L = 0
@@ -32,13 +32,13 @@ def max_subarray_product_size_k(nums, k):
 
 
 if __name__ == "__main__":
-    max_subarray_product_size_k([4, 2, 1, -9, 8, 2, 3], 3) # -> 48
+    max_subarray_product_size_k([4, 2, 1, -9, 8, 2, 3], 3)  # -> 48
     # [8,2,3] is the subarray of size 3 with the maximal product
-    max_subarray_product_size_k([-9, 1, -8, 2, 3, 7], 3) # -> 72
-    max_subarray_product_size_k([7, 4, -5, -7, 8, -10, -1], 2) # -> 35
-    max_subarray_product_size_k([60, 20, 10, 90, 50], 1) # -> 90
-    max_subarray_product_size_k([1,2,3,4], 4) # -> 24
-    nums = [1] * 9000 # [1,1,1,...]
-    max_subarray_product_size_k(nums, 1000) # -> 1
-    nums = [1] * 40000 # [1,1,1,...]
-    max_subarray_product_size_k(nums, 5000) # -> 1
+    max_subarray_product_size_k([-9, 1, -8, 2, 3, 7], 3)  # -> 72
+    max_subarray_product_size_k([7, 4, -5, -7, 8, -10, -1], 2)  # -> 35
+    max_subarray_product_size_k([60, 20, 10, 90, 50], 1)  # -> 90
+    max_subarray_product_size_k([1, 2, 3, 4], 4)  # -> 24
+    nums = [1] * 9000  # [1,1,1,...]
+    max_subarray_product_size_k(nums, 1000)  # -> 1
+    nums = [1] * 40000  # [1,1,1,...]
+    max_subarray_product_size_k(nums, 5000)  # -> 1

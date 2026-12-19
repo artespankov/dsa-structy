@@ -1,13 +1,11 @@
-
 class Node:
-  def __init__(self, val):
-    self.val = val
-    self.left = None
-    self.right = None
+    def __init__(self, val):
+        self.val = val
+        self.left: Node | None = None
+        self.right: Node | None = None
 
 
 from collections import deque
-
 
 # def tree_levels(root):
 #     if not root:
@@ -48,9 +46,9 @@ def tree_levels_dfs(root):
         else:
             levels[lvl].append(curr.val)
         if curr.right:
-            s.append((curr.right, lvl+1))
+            s.append((curr.right, lvl + 1))
         if curr.left:
-            s.append((curr.left, lvl+1))
+            s.append((curr.left, lvl + 1))
     return levels
 
 
@@ -67,19 +65,23 @@ def tree_levels_bfs(root):
             levels[lvl].append(curr.val)
 
         if curr.left:
-            q.append((curr.left, lvl+1))
+            q.append((curr.left, lvl + 1))
         if curr.right:
-            q.append((curr.right, lvl+1))
+            q.append((curr.right, lvl + 1))
 
     return levels
 
+
 from collections import deque
+
+
 def tree_levels(root):
     """
     n = number of nodes
     Time: O(n)
     Space: O(n)
     """
+
     def dfs(root, lvl, levels):
         if not root:
             return
@@ -95,14 +97,13 @@ def tree_levels(root):
     return levels
 
 
-
 if __name__ == "__main__":
-    a = Node('a')
-    b = Node('b')
-    c = Node('c')
-    d = Node('d')
-    e = Node('e')
-    f = Node('f')
+    a = Node("a")
+    b = Node("b")
+    c = Node("c")
+    d = Node("d")
+    e = Node("e")
+    f = Node("f")
 
     a.left = b
     a.right = c
@@ -122,15 +123,15 @@ if __name__ == "__main__":
     #   ['b', 'c'],
     #   ['d', 'e', 'f']
     # ]
-    a = Node('a')
-    b = Node('b')
-    c = Node('c')
-    d = Node('d')
-    e = Node('e')
-    f = Node('f')
-    g = Node('g')
-    h = Node('h')
-    i = Node('i')
+    a = Node("a")
+    b = Node("b")
+    c = Node("c")
+    d = Node("d")
+    e = Node("e")
+    f = Node("f")
+    g = Node("g")
+    h = Node("h")
+    i = Node("i")
 
     a.left = b
     a.right = c
@@ -156,12 +157,12 @@ if __name__ == "__main__":
     #   ['d', 'e', 'f'],
     #   ['g', 'h', 'i']
     # ]
-    q = Node('q')
-    r = Node('r')
-    s = Node('s')
-    t = Node('t')
-    u = Node('u')
-    v = Node('v')
+    q = Node("q")
+    r = Node("r")
+    s = Node("s")
+    t = Node("t")
+    u = Node("u")
+    v = Node("v")
 
     q.left = r
     q.right = s

@@ -1,18 +1,63 @@
 class Node:
     def __init__(self, val):
         self.val = val
-        self.left = None
-        self.right = None
+        self.left: Node | None = None
+        self.right: Node | None = None
 
 
+from collections import deque
 from statistics import mean
+
+
 def level_averages(root):
     """
     Write a function, level_averages, that takes in the root of a binary tree that contains number values.
     The function should return a list containing the average value of each level.
-
     """
+    if not root:
+        return []
+    levels = []
+    q = deque([root])
+    while q:
+        lvl_sum = 0
+        lvl_len = len(q)
+        for _ in range(lvl_len):
+            node = q.popleft()
+            lvl_sum += node.val
+            if node.left:
+                q.append(node.left)
+            if node.right:
+                q.append(node.right)
+        levels.append(lvl_sum / lvl_len)
+    return levels
 
+
+# WITH LVL NUMBER TRACKING
+def level_averages_bfs(root):
+    levels = []
+    if root is None:
+        return
+    queue = deque([(root, 0)])
+    while queue:
+        current, level_num = queue.popleft()
+
+        if len(levels) == level_num:
+            levels.append([current.val])
+        else:
+            levels[level_num].append(current.val)
+
+        if current.left is not None:
+            queue.append((current.left, level_num + 1))
+
+        if current.right is not None:
+            queue.append((current.right, level_num + 1))
+    avgs = []
+    for level in levels:
+        avgs.append(mean(level))
+    return avgs
+
+
+def level_averages_dfs(root):
     levels = []
 
     def dfs(root, lvl, levels):
@@ -126,4 +171,3 @@ if __name__ == "__main__":
 
     level_averages(q)  # -> [ 13, 3, 9, 2, 42 ]
     level_averages(None)  # -> [ ]
-

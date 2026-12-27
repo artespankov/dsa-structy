@@ -14,16 +14,13 @@ def nesting_score(string):
         if c == "[":
             stack.append(0)
         else:
-            popped = stack.pop()
-            if popped > 0:
+            score = stack.pop()
+            if score > 0:
                 # we have an open sequence, result is x2
-                popped *= 2
+                stack[-1] += 2 * score
             else:
                 # we have a simple open pair, result is +1
-                popped += 1
-            top = stack.pop()
-            stack.append(top + popped)
-
+                stack[-1] += 1
     return stack[-1]
 
 

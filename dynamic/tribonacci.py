@@ -24,7 +24,7 @@ m = {}
 
 def tribonacci_rec_memoization(n):
     """
-    Time: O(3^n)
+    Time: O(n)
     Space: O(n)
     """
     if n in m:

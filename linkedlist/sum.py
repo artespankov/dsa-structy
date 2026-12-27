@@ -1,29 +1,31 @@
 class Node:
-  def __init__(self, val):
-    self.val = val
-    self.next = None
+    def __init__(self, val):
+        self.val = val
+        self.next: Node | None = None
+
 
 def sum_list(head):
-  """
-  Write a function, sum_list, that takes in the head of a linked list containing numbers as an argument.
-  The function should return the total sum of all values in the linked list.
-  O(n)
-  O(1)
-  """
-  sum = 0
-  while head is not None:
-    sum += head.val
-    head = head.next
-  return sum
+    """
+    Write a function, sum_list, that takes in the head of a linked list containing numbers as an argument.
+    The function should return the total sum of all values in the linked list.
+    O(n)
+    O(1)
+    """
+    sum = 0
+    while head is not None:
+        sum += head.val
+        head = head.next
+    return sum
+
 
 def sum_list_rec(head):
-  """
-  O(n)
-  O(n)
-  """
-  if head is None:
-    return 0
-  return head.val + sum_list_rec(head.next)
+    """
+    O(n)
+    O(n)
+    """
+    if head is None:
+        return 0
+    return head.val + sum_list_rec(head.next)
 
 
 if __name__ == "__main__":

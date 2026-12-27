@@ -34,7 +34,6 @@ def merge_lists(head_1, head_2):
     return head_1 if head_1.val <= head_2.val else head_2
 
 
-
 def merge_lists_rec(head_1, head_2):
     if not head_1 or not head_2:
         return head_1 or head_2

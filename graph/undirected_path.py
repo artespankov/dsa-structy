@@ -11,6 +11,7 @@ def undirected_path(edges, node_A, node_B):
     graph = build_graph(edges)
     return has_path(graph, node_A, node_B, set())
 
+
 def build_graph(edges):
     graph = {}
     for a, b in edges:
@@ -27,6 +28,7 @@ def build_graph(edges):
         graph[b] = nei
     return graph
 
+
 def has_path(graph, src, dst, seen):
     if src == dst:
         return True
@@ -39,127 +41,99 @@ def has_path(graph, src, dst, seen):
             return True
     return False
 
+    # # bfs
+    # from collections import deque
+    # def has_path_bfs(graph, src, dst):
+    #     """
+    #     Time: O(e)
+    #     Space: O(e)
+    #     """
+    #     visited = {src}
+    #     q = deque([src])
+    #     while q:
+    #         n = q.popleft()
+    #         for e in graph[n]:
+    #             if e == dst:
+    #                 return True
+    #             if e not in visited:
+    #                 q.append(e)
+    #             visited.add(e)
+    #     return False
 
-# bfs
-from collections import deque
-def has_path_bfs(graph, src, dst):
-    """
-    Time: O(e)
-    Space: O(e)
-    """
-    visited = {src}
-    q = deque([src])
-    while q:
-        n = q.popleft()
-        for e in graph[n]:
-            if e == dst:
-                return True
-            if e not in visited:
-                q.append(e)
-            visited.add(e)
-    return False
 
 if __name__ == "__main__":
-    edges = [
-        ('i', 'j'),
-        ('k', 'i'),
-        ('m', 'k'),
-        ('k', 'l'),
-        ('o', 'n')
-    ]
+    edges = [("i", "j"), ("k", "i"), ("m", "k"), ("k", "l"), ("o", "n")]
 
-    undirected_path(edges, 'j', 'm')  # -> True
+    undirected_path(edges, "j", "m")  # -> True
 
-    edges = [
-      ('i', 'j'),
-      ('k', 'i'),
-      ('m', 'k'),
-      ('k', 'l'),
-      ('o', 'n')
-    ]
+    edges = [("i", "j"), ("k", "i"), ("m", "k"), ("k", "l"), ("o", "n")]
 
-    undirected_path(edges, 'm', 'j') # -> True
+    undirected_path(edges, "m", "j")  # -> True
+
+    edges = [("i", "j"), ("k", "i"), ("m", "k"), ("k", "l"), ("o", "n")]
+
+    undirected_path(edges, "k", "o")  # -> False
+
+    edges = [("i", "j"), ("k", "i"), ("m", "k"), ("k", "l"), ("o", "n")]
+
+    undirected_path(edges, "i", "o")  # -> False
 
     edges = [
-        ('i', 'j'),
-        ('k', 'i'),
-        ('m', 'k'),
-        ('k', 'l'),
-        ('o', 'n')
+        ("b", "a"),
+        ("c", "a"),
+        ("b", "c"),
+        ("q", "r"),
+        ("q", "s"),
+        ("q", "u"),
+        ("q", "t"),
     ]
 
-    undirected_path(edges, 'k', 'o')  # -> False
+    undirected_path(edges, "a", "b")  # -> True
 
     edges = [
-        ('i', 'j'),
-        ('k', 'i'),
-        ('m', 'k'),
-        ('k', 'l'),
-        ('o', 'n')
+        ("b", "a"),
+        ("c", "a"),
+        ("b", "c"),
+        ("q", "r"),
+        ("q", "s"),
+        ("q", "u"),
+        ("q", "t"),
     ]
 
-    undirected_path(edges, 'i', 'o')  # -> False
+    undirected_path(edges, "a", "c")  # -> True
 
     edges = [
-        ('b', 'a'),
-        ('c', 'a'),
-        ('b', 'c'),
-        ('q', 'r'),
-        ('q', 's'),
-        ('q', 'u'),
-        ('q', 't'),
+        ("b", "a"),
+        ("c", "a"),
+        ("b", "c"),
+        ("q", "r"),
+        ("q", "s"),
+        ("q", "u"),
+        ("q", "t"),
     ]
 
-    undirected_path(edges, 'a', 'b')  # -> True
+    undirected_path(edges, "r", "t")  # -> True
 
     edges = [
-        ('b', 'a'),
-        ('c', 'a'),
-        ('b', 'c'),
-        ('q', 'r'),
-        ('q', 's'),
-        ('q', 'u'),
-        ('q', 't'),
+        ("b", "a"),
+        ("c", "a"),
+        ("b", "c"),
+        ("q", "r"),
+        ("q", "s"),
+        ("q", "u"),
+        ("q", "t"),
     ]
 
-    undirected_path(edges, 'a', 'c')  # -> True
+    undirected_path(edges, "r", "b")  # -> False
 
     edges = [
-        ('b', 'a'),
-        ('c', 'a'),
-        ('b', 'c'),
-        ('q', 'r'),
-        ('q', 's'),
-        ('q', 'u'),
-        ('q', 't'),
+        ("s", "r"),
+        ("t", "q"),
+        ("q", "r"),
     ]
 
-    undirected_path(edges, 'r', 't')  # -> True
+    undirected_path(edges, "r", "t")  # -> True
 
-    edges = [
-        ('b', 'a'),
-        ('c', 'a'),
-        ('b', 'c'),
-        ('q', 'r'),
-        ('q', 's'),
-        ('q', 'u'),
-        ('q', 't'),
-    ]
+    edges = [("a", "c"), ("c", "d")]
 
-    undirected_path(edges, 'r', 'b')  # -> False
-
-    edges = [
-        ('s', 'r'),
-        ('t', 'q'),
-        ('q', 'r'),
-    ]
-
-    undirected_path(edges, 'r', 't')  # -> True
-
-    edges = [
-        ('a', 'c'),
-        ('c', 'd')
-    ]
-
-    undirected_path(edges, 'b', 'b')  # -> True
-
+    undirected_path(edges, "b", "b")  # -> True

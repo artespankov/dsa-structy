@@ -1,7 +1,8 @@
 class Node:
     def __init__(self, val):
         self.val = val
-        self.next = None
+        self.next: Node | None = None
+
 
 def get_node_value(head, index):
     """
@@ -20,6 +21,7 @@ def get_node_value(head, index):
         curr = curr.next
         i += 1
 
+
 def get_node_value_rec(head, index):
     """
     n - number of elements
@@ -30,7 +32,7 @@ def get_node_value_rec(head, index):
         return
     if index == 0:
         return head.val
-    return get_node_value(head.next, index-1)
+    return get_node_value(head.next, index - 1)
 
 
 if __name__ == "__main__":

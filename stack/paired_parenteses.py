@@ -16,22 +16,22 @@ def paired_parentheses(string):
             stack.append(c)
     return not stack
 
+
 def paired_parentheses2(string):
     """
     n = length of string
     Time: O(n)
     Space: O(1)
     """
-    counter = 0
-    for c in string:
-
-        if c == "(":
-            counter += 1
-        elif c == ")":
-            counter -= 1
-            if counter < 0:
-                return False
-    return counter == 0
+    balance = 0
+    for ch in string:
+        if ch == ")":
+            balance -= 1
+        if balance < 0:
+            return False
+        if ch == "(":
+            balance += 1
+    return balance == 0
 
 
 if __name__ == "__main__":

@@ -7,32 +7,25 @@ def befitting_brackets(string):
     Time: O(n)
     Space: O(n)
     """
-    def matches(obr, cbr):
-        map = {
-            "(": ")",
-            "[": "]",
-            "{": "}"
-        }
-        return map[obr] == cbr
-
-    closing = ")}]"
+    map = {")": "(", "}": "{", "]": "["}
     stack = []
-    for c in string:
-        if c in closing:
-            if not stack or not matches(stack.pop(), c):
+
+    for ch in string:
+        if ch in map:
+            if not stack or stack.pop() != map[ch]:
                 return False
         else:
-            stack.append(c)
+            stack.append(ch)
     return not stack
 
 
 if __name__ == "__main__":
-    befitting_brackets('(){}[](())')  # -> True
-    befitting_brackets('({[]})')  # -> True
-    befitting_brackets('[][}')  # -> False
-    befitting_brackets('{[]}({}')  # -> False
-    befitting_brackets('[]{}(}[]')  # -> False
-    befitting_brackets('[]{}()[]')  # -> True
-    befitting_brackets(']{}')  # -> False
-    befitting_brackets('')  # -> True
+    befitting_brackets("(){}[](())")  # -> True
+    befitting_brackets("({[]})")  # -> True
+    befitting_brackets("[][}")  # -> False
+    befitting_brackets("{[]}({}")  # -> False
+    befitting_brackets("[]{}(}[]")  # -> False
+    befitting_brackets("[]{}()[]")  # -> True
+    befitting_brackets("]{}")  # -> False
+    befitting_brackets("")  # -> True
     befitting_brackets("{[(}])")  # -> False

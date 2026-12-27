@@ -6,21 +6,21 @@ def decompress_braces(string):
     where the sub_string within braces should be repeated n times.
     You may assume that every number n is guaranteed to be an integer between 1 through 9.
     You may assume that the input is valid and the decompressed string will only contain alphabetic characters.
-    s = length of string
+    n = length of string
     m = count of brace pairs
-    Time: O((9^m) * s)
-    Space: O((9^m) * s)
+    Time: O((9^m) * n)
+    Space: O((9^m) * n)
     """
-    numbers = '1234567890'
+    numbers = "1234567890"
     stack = []
     for c in string:
         if c == "}":
-            segment = ''
+            segment = ""
             while stack:
                 popped = stack.pop()
                 if popped in numbers:
-                   stack.append(int(popped) * segment)
-                   break
+                    stack.append(int(popped) * segment)
+                    break
                 else:
                     segment = popped + segment
         elif c != "{":
@@ -29,14 +29,14 @@ def decompress_braces(string):
 
 
 def decompress_braces2(string):
-    numbers = '1234567890'
+    numbers = "1234567890"
     stack = []
     for c in string:
         if c in numbers:
             stack.append(int(c))
         else:
             if c == "}":
-                segment = ''
+                segment = ""
                 while isinstance(stack[-1], str):
                     segment = stack.pop() + segment
                 num = stack.pop()

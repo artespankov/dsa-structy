@@ -1,7 +1,7 @@
 class Node:
-  def __init__(self, val):
-    self.val = val
-    self.next = None
+    def __init__(self, val):
+        self.val = val
+        self.next: Node | None = None
 
 
 def is_univalue_list(head):
@@ -19,6 +19,7 @@ def is_univalue_list(head):
         curr = curr.next
     return True
 
+
 def is_univalue_list_rec(head, prev):
     """
     The function should return a boolean indicating whether the linked list contains exactly one unique value.
@@ -31,7 +32,7 @@ def is_univalue_list_rec(head, prev):
         return True
     if prev and head.val != prev:
         return False
-    return is_univalue_list(head.next, head.val)
+    return is_univalue_list_rec(head.next, head.val)
 
 
 def is_univalue_list_rec2(head):
@@ -42,10 +43,9 @@ def is_univalue_list_rec2(head):
     Time: O(n)
     Space: O(n)
     """
-    if not head or not head.next: return True
+    if not head or not head.next:
+        return True
     return head.val == head.next.val and is_univalue_list(head.next)
-
-
 
 
 if __name__ == "__main__":
@@ -97,7 +97,7 @@ if __name__ == "__main__":
     # 2 -> 2 -> 3 -> 3 -> 2
 
     is_univalue_list(u)  # False
-    z = Node('z')
+    z = Node("z")
 
     # z
 

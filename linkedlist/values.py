@@ -1,7 +1,8 @@
 class Node:
-  def __init__(self, val):
-    self.val = val
-    self.next = None
+    def __init__(self, val):
+        self.val = val
+        self.next: Node | None = None
+
 
 # def linked_list_values(head):
 #   if head is None:
@@ -15,6 +16,7 @@ class Node:
 #     ans.append(head.val)
 #     head = head.next
 #   return ans
+
 
 def linked_list_values_iter(head):
     """
@@ -39,6 +41,7 @@ def linked_list_values_rec(head):
     Space: O(n)
     """
     values = []
+
     def dfs(head, values):
         if head is None:
             return

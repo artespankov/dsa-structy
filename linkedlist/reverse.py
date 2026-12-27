@@ -1,24 +1,26 @@
 class Node:
-  def __init__(self, val):
-    self.val = val
-    self.next = None
+    def __init__(self, val):
+        self.val = val
+        self.next: Node | None = None
+
 
 def reverse_list(head):
-  """
-  Write a function, reverse_list, that takes in the head of a linked list as an argument.
-  The function should reverse the order of the nodes in the linked list in-place
-   and return the new head of the reversed linked list.
-  Time: O(n)
-  Space: O(1)
-  """
-  prev = None
-  curr = head
-  while curr:
-    nxt = curr.next
-    curr.next = prev
-    prev = curr
-    curr = nxt
-  return prev
+    """
+    Write a function, reverse_list, that takes in the head of a linked list as an argument.
+    The function should reverse the order of the nodes in the linked list in-place
+     and return the new head of the reversed linked list.
+    Time: O(n)
+    Space: O(1)
+    """
+    prev = None
+    curr = head
+    while curr:
+        nxt = curr.next
+        curr.next = prev
+        prev = curr
+        curr = nxt
+    return prev
+
 
 def reverse_list_rec(head, prev=None):
     """
@@ -50,13 +52,13 @@ if __name__ == "__main__":
 
     # a -> b -> c -> d -> e -> f
 
-    reverse_list(a) # f -> e -> d -> c -> b -> a
+    reverse_list(a)  # f -> e -> d -> c -> b -> a
 
     p = Node("p")
 
     # p
 
-    reverse_list(p) # p
+    reverse_list(p)  # p
 
     x = Node("x")
     y = Node("y")
@@ -65,4 +67,4 @@ if __name__ == "__main__":
 
     # x -> y
 
-    reverse_list(x) # y -> x
+    reverse_list(x)  # y -> x
